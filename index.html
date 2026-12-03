@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عمر ستور | احتياجات الأم والطفل بمكان واحد</title>
+<meta name="description" content="منتجات مختارة للأم والطفل من علي إكسبريس وعلي بابا والسوق المفتوح، بأسعار معلنة وروابط مباشرة للبائع.">
+<meta property="og:title" content="عمر ستور"><meta property="og:description" content="احتياجات صغيرك بمكان واحد"><meta property="og:type" content="website"><meta name="theme-color" content="#a8456b">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="top">روابط مختارة بعناية من ثلاثة أسواق<span>•</span>الشراء والدفع يتمان عند البائع مباشرة</div>
+<header><div class="wrap hd">
+<div class="brand"><div class="logo">🧸</div><div>عمر ستور<small>احتياجات صغيرك بمكان واحد</small></div></div>
+<nav><a href="#products">المنتجات</a><a href="#markets">الأسواق</a></nav>
+<input id="hq" type="search" class="hs" placeholder="ابحثي عن منتج…" aria-label="بحث">
+<button class="favbtn" id="favBtn" type="button">♡ المفضلة <span class="badge" id="favCount">0</span></button>
+</div></header>
+
+<main class="wrap">
+<section class="card hero">
+<div>
+<span class="tag">♡ مختار للأم والطفل</span>
+<h1>احتياجات صغيرك <span>بمكان واحد</span></h1>
+<p>نجمع لك منتجات العناية والاحتياجات اليومية من علي إكسبريس وعلي بابا والسوق المفتوح، ونرتبها في صفحة واحدة واضحة. تختارين المنتج وتنتقلين لبائعه مباشرة، دون تسجيل ولا دفع داخل الموقع.</p>
+<a class="btn p" href="#products">↓ تصفح المنتجات</a> <a class="btn" href="#markets">اختاري السوق</a>
+<div class="checks"><span>✓ روابط مباشرة للبائع</span><span>✓ أسعار معلنة بوضوح</span><span>✓ إفصاح عن العمولة</span></div>
+</div>
+<div class="promo"><div><div class="em">🧸🍼🚗</div><b>عمر ستور</b><span>كل ما تحتاجينه أنتِ وطفلك في مكان واحد</span></div></div>
+</section>
+
+<section class="card bar" id="products">
+<input id="q" type="search" placeholder="ابحثي عن منتج أو احتياج…" aria-label="بحث">
+<div class="row" id="mkPills"></div>
+<div class="row" id="catPills"></div>
+<div class="row"><select id="sort" aria-label="ترتيب"><option value="n">الأحدث</option><option value="a">السعر: الأقل أولاً</option><option value="d">السعر: الأعلى أولاً</option></select></div>
+</section>
+
+<section class="card ad"><div class="ic">✦</div><div><h3>إعلانات وعروض قادمة</h3><p>مكان مرتب لعرض إعلاناتك وعروضك لاحقاً من دون التأثير على المنتجات أو الأقسام.</p></div></section>
+
+<section class="sec" id="markets"><div class="eyebrow">اختاري مصدر الشراء</div><h2>أسواق المتجر</h2><p class="sub">اختاري السوق حتى تشوفي المنتجات اللي أضفتها أنت من هذا القسم.</p><div class="g3" id="mkCards"></div></section>
+
+<section class="sec" id="latest" hidden><div class="eyebrow">وصل حديثاً</div><h2>أحدث المنتجات</h2><div class="lat" id="lat"></div></section>
+<section class="sec"><div class="head"><div><div class="eyebrow" id="secTag">كل الأقسام</div><h2 id="secTitle">المنتجات المعروضة</h2></div><span class="count" id="cnt"></span></div>
+<div class="grid" id="grid"></div><div class="more"><button class="btn" id="more" type="button">عرض المزيد</button></div></section>
+
+<section class="sec"><div class="steps">
+<div class="card step"><h4><i>1</i>اختيار مرتب</h4><p>المنتجات مقسمة حسب السوق والفئة، فتعرفين مصدر كل منتج قبل أن تضغطين على الرابط.</p></div>
+<div class="card step"><h4><i>2</i>رابط البائع الأصلي</h4><p>كل بطاقة توصل لصفحة المنتج عند البائع. الشراء والدفع والشحن يتم هناك.</p></div>
+<div class="card step"><h4><i>3</i>شفافية كاملة</h4><p>نعلن عن روابط العمولة بوضوح، ولا نضيف أي مبلغ على سعر البائع.</p></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="eyebrow">قبل ما تشترين</div><h2>أسئلة سريعة</h2><p class="sub">كل شي عن طريقة الشراء والدفع والروابط، بجواب مختصر.</p>
+<details><summary>هل أدفع داخل الموقع؟</summary><p>لا. الدفع يتم عند البائع الخارجي فقط، ولا يوجد دفع أو سلة داخل الموقع.</p></details>
+<details><summary>كيف أطلب منتج؟</summary><p>اضغطي «انتقل إلى البائع» وأكملي الطلب في صفحة المنتج عند السوق.</p></details>
+<details><summary>هل الأسعار ثابتة؟</summary><p>الأسعار إرشادية وقد تتغير لدى البائع. السعر المعتمد هو المعروض في صفحة البائع.</p></details>
+<details><summary>هل أحتاج إنشاء حساب؟</summary><p>لا. التصفح والمفضلة بدون تسجيل، والمفضلة تُحفظ على جهازك.</p></details></section>
+
+<section class="sec"><div class="eyebrow">الشفافية</div><h2>معلومات مهمة</h2><div class="g3">
+<div class="card inf"><h4>سياسة الخصوصية</h4><p>لا نطلب إنشاء حساب للزوار ولا نجمع بيانات الدفع داخل المتجر. عند انتقالك إلى بائع خارجي تخضع بياناتك لسياسة ذلك الموقع.</p></div>
+<div class="card inf"><h4>شروط الاستخدام</h4><p>الأسعار والأوصاف والتوفر معلومات إرشادية وقد تتغير لدى البائع. الشراء والدفع والشحن والإرجاع تتم وفق شروط البائع الخارجي.</p></div>
+<div class="card inf"><h4>الإفصاح عن العمولة</h4><p>قد تتضمن بعض الروابط تسويقاً بالعمولة. قد نحصل على عمولة إذا أكملتِ عملية شراء مؤهلة عبرها، دون تكلفة إضافية عليك.</p></div>
+</div></section>
+</main>
+<dialog id="md"><div id="mdb"></div><button class="btn" id="mdx" type="button" style="width:100%;margin-top:10px">إغلاق</button></dialog>
+
+
+<footer><div class="wrap"><div class="fg">
+<div><div class="brand"><div class="logo">🧸</div><div>عمر ستور<small>احتياجات صغيرك بمكان واحد</small></div></div><p style="color:var(--mut)">منتجات مختارة للعناية بالأم والطفل، مع روابط مباشرة للبائع وإفصاح واضح عن العمولة.</p></div>
+<div><h5>الأسواق</h5><div id="fMk"></div></div>
+<div><h5>المتجر</h5><a href="#products">كل المنتجات</a><a href="#faq">أسئلة شائعة</a></div>
+</div><div class="cp"><span>© 2026 عمر ستور</span><span>الشراء والدفع والشحن عند البائع</span></div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/config.js"></script>
+<script>
+var TC="pacifier for babies";
+var OK=CFG.URL.indexOf("YOUR_")<0,sb=OK?supabase.createClient(CFG.URL,CFG.KEY):null;
+var MARKETS=[{id:"ali",name:"علي إكسبريس",desc:"منتجات علي إكسبريس المضافة إلى المتجر"},{id:"alb",name:"علي بابا",desc:"منتجات علي بابا المضافة إلى المتجر"},{id:"opn",name:"السوق المفتوح",desc:"إعلانات السوق المفتوح المضافة إلى المتجر"}];
+var CATS=["ألعاب الأطفال","ملابس الأطفال","مستلزمات حديثي الولادة","أغطية وفرش الأطفال","بطانيات الأطفال","مستلزمات الأم","ملابس الحمل","مستلزمات العناية بالطفل"];
+var EM=["🧩","👕","🍼","🛏️","🧸","👩","🤰","🧴"],BG=["#fde4ee","#e3f1f6","#fff1d6","#e6f5e4","#ece6fb"];
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var safe=function(u){return /^https?:\/\//i.test(u)?u:"#"},mkName=function(id){var k=MARKETS.filter(function(x){return x.id===id})[0];return k?k.name:id};
+var S={q:"",m:"all",c:-1,sort:"n",n:CFG.PER,fav:false,favs:[],tot:0,rows:[]};
+try{S.favs=JSON.parse(localStorage.getItem("omar_favs")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("omar_favs",JSON.stringify(S.favs))}catch(e){}}
+/* ---- تتبع الزوار ---- */
+var VID=(function(){try{var v=localStorage.getItem("omar_vid");if(!v){v=crypto.randomUUID();localStorage.setItem("omar_vid",v)}return v}catch(e){return"anon"}})();
+function src(){var u=new URLSearchParams(location.search).get("utm_source");if(u)return u.slice(0,60);try{var h=new URL(document.referrer).hostname.replace(/^www\./,"");return h&&h!==location.hostname?h:"مباشر"}catch(e){return"مباشر"}}
+function track(t,pid){if(!OK||location.hash==="#admin")return;try{fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:t,visitor:VID,product:pid||null,source:src()}),keepalive:true})}catch(e){}}
+try{if(!sessionStorage.getItem("omar_v")){sessionStorage.setItem("omar_v","1");track("visit")}}catch(e){}
+/* ---- المتجر ---- */
+function pill(l,on,fn){var b=document.createElement("button");b.type="button";b.className="pill"+(on?" on":"");b.textContent=l;b.onclick=fn;return b}
+function pills(){var a=$("mkPills");a.innerHTML="";a.appendChild(pill("الكل",S.m==="all",function(){S.m="all";reset()}));MARKETS.forEach(function(k){a.appendChild(pill(k.name,S.m===k.id,function(){S.m=k.id;reset()}))});
+ var c=$("catPills");c.innerHTML="";c.appendChild(pill("كل الأقسام",S.c<0,function(){S.c=-1;reset()}));CATS.forEach(function(n,i){c.appendChild(pill(n,S.c===i,function(){S.c=i;reset()}))})}
+var LAT=0;function lh(){$("latest").hidden=!LAT||!!(S.q.trim()||S.m!=="all"||S.c>=0||S.fav)}
+async function loadLatest(){if(!OK)return;var r=await sb.from("products").select("*").order("created_at",{ascending:false}).limit(8),d=r.data||[],el=$("lat");LAT=d.length;lh();el.innerHTML="";
+ d.forEach(function(p){var c=document.createElement("div");c.className="card lc";c.innerHTML='<div class="im"></div><h4></h4><b>$'+Number(p.price).toFixed(2)+"</b>";var im=c.querySelector(".im");im.style.background=BG[p.category%5];
+  if(p.main_image){var i=document.createElement("img");i.loading="lazy";i.decoding="async";i.alt="";i.src=p.main_image;im.appendChild(i)}else im.textContent=EM[p.category]||"🛍️";c.querySelector("h4").textContent=p[TC];c.onclick=function(){openP(p)};el.appendChild(c)})}
+function ld(){var el=$("ld");if(!el){el=document.createElement("script");el.type="application/ld+json";el.id="ld";document.head.appendChild(el)}
+ el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList",itemListElement:S.rows.map(function(p,i){return{"@type":"ListItem",position:i+1,item:{"@type":"Product",name:p[TC],description:p.description||undefined,image:p.main_image||undefined,offers:{"@type":"Offer",price:String(p.price),priceCurrency:"USD",url:safe(p.url)}}}})}).replace(/</g,"\\u003c")}
+function reset(){S.n=CFG.PER;load()}
+async function load(){pills();lh();$("favCount").textContent=S.favs.length;$("favBtn").className="favbtn"+(S.fav?" on":"");$("secTitle").textContent=S.fav?"المفضلة":"المنتجات المعروضة";
+ if(!OK){S.rows=[];S.tot=0;return draw("لم يتم ربط Supabase بعد","أدخلي الرابط والمفتاح في CFG داخل index.html.")}
+ if(S.fav&&!S.favs.length){S.rows=[];S.tot=0;return draw()}
+ var q=sb.from("products").select("*",{count:"exact"});
+ if(S.m!=="all")q=q.eq("market",S.m);if(S.c>=0)q=q.eq("category",S.c);if(S.q.trim())q=q.ilike(TC,"%"+S.q.trim().replace(/[%,]/g," ")+"%");if(S.fav)q=q.in("id",S.favs);
+ q=S.sort==="a"?q.order("price",{ascending:true}):S.sort==="d"?q.order("price",{ascending:false}):q.order("created_at",{ascending:false});
+ var r=await q.range(0,S.n-1);S.rows=r.data||[];S.tot=r.count||0;draw()}
+function draw(t,s){var g=$("grid");g.innerHTML="";$("cnt").textContent=S.rows.length+" من "+S.tot;
+ if(!S.rows.length)g.innerHTML='<div class="empty"><b>'+(t||(S.fav?"قائمة المفضلة فارغة":"لا توجد نتائج"))+'</b><p class="sub">'+(s||(S.fav?"اضغطي على القلب في أي منتج ليحفظ هنا.":"جرّبي كلمة بحث أو سوقاً آخر."))+"</p></div>";
+ S.rows.forEach(function(p){var on=S.favs.indexOf(p.id)>-1,d=document.createElement("article");d.className="card pc";
+  d.innerHTML='<div class="im"><button type="button" class="heart'+(on?" on":"")+'" aria-label="مفضلة">'+(on?"♥":"♡")+'</button></div><h4></h4><div class="pr"><b>$'+Number(p.price).toFixed(2)+"</b><small>السعر بالدولار · مرجع: "+Math.round(p.price*CFG.RATE).toLocaleString("en-US")+' د.ع تقريباً</small></div><a class="btn p" target="_blank" rel="noopener sponsored">↗ انتقل إلى البائع</a><p class="note">'+esc(mkName(p.market))+" · قد نحصل على عمولة عند الشراء عبر هذا الرابط، دون أي تكلفة إضافية عليك.</p>";
+  var im=d.querySelector(".im");im.style.background=BG[p.category%5];if(p.main_image){var i=document.createElement("img");i.loading="lazy";i.decoding="async";i.alt="";i.src=p.main_image;im.insertBefore(i,im.firstChild)}else im.insertAdjacentText("afterbegin",EM[p.category]||"🛍️");
+  d.querySelector("h4").textContent=p[TC];var a=d.querySelector("a.btn");a.href=safe(p.url);a.onclick=function(){track("click",p.id)};
+  im.onclick=function(e){if(!e.target.classList.contains("heart"))openP(p)};
+  d.querySelector(".heart").onclick=function(){var k=S.favs.indexOf(p.id);if(k>-1)S.favs.splice(k,1);else S.favs.push(p.id);save();load()};g.appendChild(d)});
+ $("more").parentNode.style.display=S.tot>S.rows.length?"block":"none";ld()}
+function openP(p){var b=$("mdb");b.innerHTML="";var imgs=[p.main_image].concat(p.images||[]).filter(Boolean),k=0,big=document.createElement("div");big.className="im";big.style.background=BG[p.category%5];big.style.position="relative";
+ var bi=document.createElement("img");if(imgs[0])bi.src=imgs[0];else big.textContent=EM[p.category]||"🛍️";big.appendChild(bi);
+ var go=function(n){k=(n+imgs.length)%imgs.length;bi.src=imgs[k]};
+ if(imgs.length>1){["l","r"].forEach(function(d){var n=document.createElement("button");n.type="button";n.className="nv "+d;n.setAttribute("aria-label",d==="l"?"التالي":"السابق");n.textContent=d==="l"?"‹":"›";n.onclick=function(){go(k+(d==="l"?1:-1))};big.appendChild(n)})}
+ b.appendChild(big);
+ if(imgs.length>1){var t=document.createElement("div");t.className="th";imgs.forEach(function(u,i){var m=document.createElement("img");m.src=u;m.loading="lazy";m.alt="";m.onclick=function(){go(i)};t.appendChild(m)});b.appendChild(t)}
+ var h=document.createElement("h3");h.textContent=p[TC];var pr=document.createElement("b");pr.textContent="$"+Number(p.price).toFixed(2);var d=document.createElement("p");d.style.whiteSpace="pre-line";d.textContent=p.description||"";
+ var a=document.createElement("a");a.className="btn p";a.style.width="100%";a.target="_blank";a.rel="noopener sponsored";a.href=safe(p.url);a.textContent="↗ انتقل إلى البائع";a.onclick=function(){track("click",p.id)};b.append(h,pr,d,a);
+ try{history.replaceState(null,"",location.pathname+location.search+"#p-"+p.id)}catch(e){}$("md").showModal()}
+$("md").addEventListener("close",function(){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+async function deep(){var m=location.hash.match(/^#p-([0-9a-f-]{36})$/i);if(!m||!OK)return;var r=await sb.from("products").select("*").eq("id",m[1]).maybeSingle();if(r.data)openP(r.data)}
+$("mdx").onclick=function(){$("md").close()};
+$("more").onclick=function(){S.n+=CFG.PER;load()};
+var tm;function sq(e){S.q=e.target.value;$("q").value=$("hq").value=S.q;clearTimeout(tm);tm=setTimeout(reset,300)}$("q").oninput=sq;$("hq").oninput=sq;
+$("sort").onchange=function(e){S.sort=e.target.value;reset()};
+$("favBtn").onclick=function(){S.fav=!S.fav;reset();$("products").scrollIntoView()};
+MARKETS.forEach(function(k){var d=document.createElement("div");d.className="card mk";d.innerHTML="<div><h3></h3><p></p></div><a>← عرض منتجاتي من هذا السوق</a>";d.querySelector("h3").textContent=k.name;d.querySelector("p").textContent=k.desc;
+ d.onclick=function(){S.m=k.id;S.fav=false;reset();$("products").scrollIntoView()};$("mkCards").appendChild(d);var a=document.createElement("a");a.textContent=k.name;a.onclick=d.onclick;$("fMk").appendChild(a)});
+if(location.hash==="#admin")location.replace("/admin/");
+load();loadLatest();deep();
+
+</script>
+</body>
+</html>

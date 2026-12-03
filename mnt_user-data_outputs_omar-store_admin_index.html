@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة إدارة عمر ستور</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="adm">
+<header><div class="wrap hd"><div class="brand"><div class="logo">🧸</div><div>عمر ستور<small>لوحة الإدارة</small></div></div></div></header>
+<section id="admin" class="wrap">
+<div class="card" id="login" style="max-width:380px;margin:40px auto;padding:24px"><h2>دخول الإدارة</h2><form id="lf"><input id="em" type="email" placeholder="البريد الإلكتروني" required><input id="pw" type="password" placeholder="كلمة المرور" required><button class="btn p" style="width:100%">دخول</button><p id="lerr" class="note"></p></form></div>
+<div id="dash" hidden>
+<div class="row" style="margin:16px 0"><button class="pill on" data-t="tp">المنتجات</button><button class="pill" data-t="ti">استيراد</button><button class="pill" data-t="ta">الإحصاءات</button><a class="pill" href="/" style="margin-inline-start:auto;text-decoration:none;color:inherit">المتجر</a><button class="pill" id="out">خروج</button></div>
+<div id="tp" class="tab"><form id="pf" class="card fm">
+<input id="pt" placeholder="عنوان المنتج" required class="f"><input id="pp" type="number" step="0.01" min="0" placeholder="السعر بالدولار" required><select id="pm"></select><select id="pc" class="f"></select>
+<input id="pu" type="url" placeholder="رابط الأفلييت الدقيق https://…" required class="f"><textarea id="pd" rows="3" placeholder="الوصف" class="f"></textarea>
+<label>الصورة الرئيسية<input id="pmain" type="file" accept="image/*"></label><label>حتى 6 صور/GIF إضافية<input id="pextra" type="file" accept="image/*" multiple></label>
+<div class="th f" id="pth"></div><div class="f row"><button class="btn p">حفظ المنتج</button><button type="button" class="btn" id="pclr">جديد</button><span id="pmsg" class="note"></span></div></form>
+<input id="as" type="search" placeholder="بحث في المنتجات…"><p class="note" id="acnt"></p><div class="card ov"><table><thead><tr><th>العنوان</th><th>السعر</th><th>السوق</th><th>الفئة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div id="ti" class="tab" hidden><div class="card fm"><p class="f sub">ملف .xlsx أو .xls أو .json. الأعمدة: pacifier for babies (أو title), price, market (ali/alb/opn), category (0-7 أو اسم الفئة), url, description, main_image, images (روابط مفصولة بفاصلة).</p>
+<input class="f" id="imf" type="file" accept=".xlsx,.xls,.json"><div class="f"><button type="button" class="btn" id="tpl">تنزيل قالب Excel</button></div><div class="f" id="rep"></div></div></div>
+<div id="ta" class="tab" hidden><p class="note" id="upd"></p><div class="kp" id="kp"></div><div class="two"><div class="card"><h4>مصادر الزيارات</h4><div id="s1"></div></div><div class="card"><h4>المناطق</h4><div id="s2"></div></div><div class="card"><h4>نقرات الأفلييت (حسب المنتج)</h4><div id="s3"></div></div></div></div>
+</div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="/assets/config.js"></script>
+<script>
+var TC="pacifier for babies";
+var OK=CFG.URL.indexOf("YOUR_")<0,sb=OK?supabase.createClient(CFG.URL,CFG.KEY):null;
+var MARKETS=[{id:"ali",name:"علي إكسبريس",desc:"منتجات علي إكسبريس المضافة إلى المتجر"},{id:"alb",name:"علي بابا",desc:"منتجات علي بابا المضافة إلى المتجر"},{id:"opn",name:"السوق المفتوح",desc:"إعلانات السوق المفتوح المضافة إلى المتجر"}];
+var CATS=["ألعاب الأطفال","ملابس الأطفال","مستلزمات حديثي الولادة","أغطية وفرش الأطفال","بطانيات الأطفال","مستلزمات الأم","ملابس الحمل","مستلزمات العناية بالطفل"];
+var EM=["🧩","👕","🍼","🛏️","🧸","👩","🤰","🧴"],BG=["#fde4ee","#e3f1f6","#fff1d6","#e6f5e4","#ece6fb"];
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var safe=function(u){return /^https?:\/\//i.test(u)?u:"#"},mkName=function(id){var k=MARKETS.filter(function(x){return x.id===id})[0];return k?k.name:id};
+/* ---- لوحة الإدارة (#admin) ---- */
+var A=[],E={id:null,main:"",imgs:[]};
+$("pm").innerHTML=MARKETS.map(function(k){return'<option value="'+k.id+'">'+esc(k.name)+"</option>"}).join("");
+$("pc").innerHTML=CATS.map(function(c,i){return'<option value="'+i+'">'+esc(c)+"</option>"}).join("");
+async function aInit(){if(!OK){$("lerr").textContent="Supabase غير مهيأ";return}var s=(await sb.auth.getSession()).data.session;$("login").hidden=!!s;$("dash").hidden=!s;if(s){aList();stats()}}
+$("lf").onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value});$("lerr").textContent=r.error?"بيانات الدخول غير صحيحة":"";if(!r.error)aInit()};
+$("out").onclick=async function(){await sb.auth.signOut();aInit()};
+document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-t]").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".tab").forEach(function(t){t.hidden=t.id!==b.dataset.t});if(b.dataset.t==="ta")stats()}});
+function thumbs(){var t=$("pth");t.innerHTML="";[E.main].concat(E.imgs).forEach(function(u,i){if(!u)return;var d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("b");im.src=u;b.textContent="×";b.onclick=function(){if(i===0)E.main="";else E.imgs.splice(i-1,1);thumbs()};d.append(im,b);t.appendChild(d)})}
+function clearF(){E={id:null,main:"",imgs:[]};$("pf").reset();thumbs()}$("pclr").onclick=function(){clearF();$("pmsg").textContent=""};
+async function up(f){var p=crypto.randomUUID()+"."+(f.name.split(".").pop()||"bin").toLowerCase(),r=await sb.storage.from("product-images").upload(p,f,{contentType:f.type});if(r.error)throw r.error;return sb.storage.from("product-images").getPublicUrl(p).data.publicUrl}
+$("pf").onsubmit=async function(e){e.preventDefault();var m=$("pmsg");m.textContent="جارٍ الحفظ…";
+ try{var mf=$("pmain").files[0],xf=[].slice.call($("pextra").files);if(E.imgs.length+xf.length>6)throw new Error("الحد الأقصى 6 صور إضافية");
+  var row={[TC]:$("pt").value.trim(),price:parseFloat($("pp").value),market:$("pm").value,category:+$("pc").value,url:$("pu").value.trim(),description:$("pd").value.trim()};
+  if(!/^https?:\/\//i.test(row.url))throw new Error("رابط الأفلييت غير صالح");
+  if(mf)E.main=await up(mf);for(var i=0;i<xf.length;i++)E.imgs.push(await up(xf[i]));row.main_image=E.main||null;row.images=E.imgs;
+  var r=E.id?await sb.from("products").update(row).eq("id",E.id):await sb.from("products").insert(row);if(r.error)throw r.error;
+  clearF();m.textContent="تم الحفظ ✓";aList();load()}catch(x){m.textContent="خطأ: "+(x.message||x)}};
+async function aList(){var q=sb.from("products").select("*",{count:"exact"}).order("created_at",{ascending:false}).limit(100),s=$("as").value.trim();if(s)q=q.ilike(TC,"%"+s.replace(/[%,]/g," ")+"%");
+ var r=await q;A=r.data||[];$("acnt").textContent="عرض "+A.length+" من "+(r.count||0);var b=$("tb");b.innerHTML="";
+ A.forEach(function(p){var tr=document.createElement("tr");tr.innerHTML="<td></td><td>$"+esc(p.price)+"</td><td>"+esc(mkName(p.market))+"</td><td>"+esc(CATS[p.category])+'</td><td><button class="pill">تعديل</button> <button class="pill">حذف</button></td>';tr.children[0].textContent=p[TC];var bs=tr.querySelectorAll("button");
+  bs[0].onclick=function(){E={id:p.id,main:p.main_image||"",imgs:(p.images||[]).slice()};$("pt").value=p[TC];$("pp").value=p.price;$("pm").value=p.market;$("pc").value=p.category;$("pu").value=p.url;$("pd").value=p.description||"";thumbs();$("pmsg").textContent="وضع التعديل";$("pf").scrollIntoView()};
+  bs[1].onclick=async function(){if(confirm("حذف المنتج؟")){await sb.from("products").delete().eq("id",p.id);aList();load()}};b.appendChild(tr)})}
+var ts;$("as").oninput=function(){clearTimeout(ts);ts=setTimeout(aList,300)};
+/* ---- الاستيراد ---- */
+function norm(r){var g=function(k){return r[k]==null?"":String(r[k]).trim()},p=parseFloat(g("price")),mv=g("market"),c=g("category"),u=g("url"),
+ mk=MARKETS.filter(function(k){return k.id===mv.toLowerCase()||k.name===mv})[0],ci=/^\d+$/.test(c)?+c:CATS.indexOf(c);
+ if(!(g(TC)||g("title")))return"العنوان مفقود";if(!(p>=0))return"السعر غير صالح";if(!mk)return"السوق غير معروف";if(!(ci>=0&&ci<8))return"الفئة غير معروفة";if(!/^https?:\/\//i.test(u))return"رابط الأفلييت غير صالح";
+ return{[TC]:(g(TC)||g("title")),price:p,market:mk.id,category:ci,url:u,description:g("description"),main_image:g("main_image")||null,images:g("images").split(/[,\n|]/).map(function(s){return s.trim()}).filter(Boolean).slice(0,6)}}
+$("imf").onchange=async function(e){var f=e.target.files[0],rep=$("rep");if(!f)return;rep.textContent="جارٍ القراءة…";
+ try{var rows;if(/\.json$/i.test(f.name)){var j=JSON.parse(await f.text());rows=Array.isArray(j)?j:j.products||[]}else{var wb=XLSX.read(await f.arrayBuffer(),{type:"array"});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}
+  var ok=[],bad=[],done=0;rows.forEach(function(r,i){var n=norm(r);if(typeof n==="string")bad.push("الصف "+(i+1)+": "+n);else ok.push(n)});
+  for(var s=0;s<ok.length;s+=200){var b=ok.slice(s,s+200),r=await sb.from("products").insert(b);if(r.error)bad.push("الدفعة "+(s/200+1)+" ("+b.length+" منتج): "+r.error.message);else done+=b.length}
+  rep.innerHTML="<b>تم استيراد "+done+" · فشل "+bad.length+" (من "+rows.length+")</b><ul>"+bad.slice(0,200).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>";aList();load()}catch(x){rep.textContent="فشل الاستيراد: "+(x.message||x)}e.target.value=""};
+$("tpl").onclick=function(){var ws=XLSX.utils.json_to_sheet([{"pacifier for babies":"مثال منتج",price:9.99,market:"ali",category:0,url:"https://example.com/item",description:"وصف",main_image:"",images:""}]),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"products");XLSX.writeFile(wb,"products-template.xlsx")};
+/* ---- الإحصاءات (تحديث كل 10 ثوان) ---- */
+function uniq(a,k){var o={};a.forEach(function(e){var x=k(e);if(x){(o[x]=o[x]||{})[e.visitor_id]=1}});return Object.keys(o).map(function(x){return[x,Object.keys(o[x]).length]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8)}
+function bars(id,d){var el=$(id),mx=d.length?d[0][1]:1;el.innerHTML=d.length?"":'<p class="note">لا بيانات بعد</p>';d.forEach(function(x){var r=document.createElement("div"),l=document.createElement("div");l.className="ln";l.innerHTML="<span></span><b>"+x[1]+"</b>";l.firstChild.textContent=x[0];var b=document.createElement("div");b.className="bx";b.style.width=Math.max(4,x[1]/mx*100)+"%";r.append(l,b);el.appendChild(r)})}
+var cn;try{cn=new Intl.DisplayNames(["ar"],{type:"region"})}catch(e){}
+async function stats(){var r=await sb.from("events").select("type,visitor_id,source,country,city,product_id,created_at").gte("created_at",new Date(Date.now()-30*864e5).toISOString()).order("created_at",{ascending:false}).limit(10000);
+ if(r.error){$("kp").textContent=r.error.message;return}var all=r.data,v=all.filter(function(e){return e.type==="visit"}),c=all.filter(function(e){return e.type==="click"}),t0=new Date().setHours(0,0,0,0);
+ var u30=new Set(all.map(function(e){return e.visitor_id})).size,ut=new Set(all.filter(function(e){return new Date(e.created_at)>=t0}).map(function(e){return e.visitor_id})).size;
+ $("kp").innerHTML="";[[u30,"زوار فريدون (30 يوماً)"],[ut,"زوار اليوم"],[c.length,"نقرات الأفلييت"],[v.length?(c.length/v.length*100).toFixed(1)+"%":"0%","نقرات لكل زيارة"]].forEach(function(x){var d=document.createElement("div");d.className="card";d.innerHTML="<b>"+esc(x[0])+"</b><span>"+x[1]+"</span>";$("kp").appendChild(d)});
+ bars("s1",uniq(v,function(e){return e.source||"مباشر"}));
+ bars("s2",uniq(all,function(e){if(!e.country)return"غير معروف";var n=e.country;try{n=cn.of(e.country)}catch(x){}return n+(e.city?" · "+e.city:"")}));
+ var cc={};c.forEach(function(e){if(e.product_id)cc[e.product_id]=(cc[e.product_id]||0)+1});var ids=Object.keys(cc),tt={};
+ if(ids.length){var pr=await sb.from("products").select("id,\""+TC+"\"").in("id",ids.slice(0,200));(pr.data||[]).forEach(function(p){tt[p.id]=p[TC]})}
+ bars("s3",ids.map(function(i){return[tt[i]||"(محذوف)",cc[i]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8));$("upd").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar")}
+setInterval(function(){if(!$("dash").hidden&&!$("ta").hidden)stats()},10000);
+aInit();
+</script>
+</body>
+</html>
