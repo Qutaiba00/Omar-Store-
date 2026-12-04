@@ -1,6 +1,6 @@
 # عمر ستور — النشر
 
-الملفات: `index.html` (المتجر العام فقط)، `admin/index.html` (لوحة الإدارة على `/admin`)، `assets/app.css` و`assets/config.js` (مشتركة)، `api/track.js` (تتبع الزيارات)، `supabase.sql`.
+
 
 ## 1) Supabase
 1. أنشئي مشروعاً على supabase.com، ثم SQL Editor ← الصقي `supabase.sql` ← Run.
