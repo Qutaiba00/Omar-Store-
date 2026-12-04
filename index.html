@@ -7,7 +7,97 @@
 <meta name="description" content="منتجات مختارة للأم والطفل من علي إكسبريس وعلي بابا والسوق المفتوح، بأسعار معلنة وروابط مباشرة للبائع.">
 <meta property="og:title" content="عمر ستور"><meta property="og:description" content="احتياجات صغيرك بمكان واحد"><meta property="og:type" content="website"><meta name="theme-color" content="#a8456b">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#12263f;--mut:#6b7a90;--line:#e4eaf2;--acc:#a8456b;--acc2:#fbe9f0;--teal:#e6f4f6;--tealink:#1d6f7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1824;--card:#172333;--ink:#eaf0f8;--mut:#93a3b8;--line:#25354a;--acc:#d9709a;--acc2:#3a2230;--teal:#16313a;--tealink:#7fd0dc}}
+:root[data-theme="dark"]{--bg:#0f1824;--card:#172333;--ink:#eaf0f8;--mut:#93a3b8;--line:#25354a;--acc:#d9709a;--acc2:#3a2230;--teal:#16313a;--tealink:#7fd0dc}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,Arial,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--acc2);display:grid;place-items:center;font-size:20px}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+nav{display:flex;gap:16px;font-size:14px;margin-inline-start:12px}nav a{color:var(--ink);text-decoration:none}
+.favbtn{margin-inline-start:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.favbtn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.badge{background:var(--acc2);color:var(--acc);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px}
+.hero{margin:20px 0;padding:32px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12px;color:var(--acc)}
+.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.25;margin:14px 0 10px;font-weight:800}.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mut);margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.checks{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.promo{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(135deg,#fde4ee,#e3f1f6);display:grid;place-items:center;text-align:center;padding:16px}
+.promo b{font-size:26px;color:var(--acc);display:block}.promo .em{font-size:56px;letter-spacing:6px}
+.bar{padding:16px;display:grid;gap:12px;margin-bottom:20px}
+.bar input,.bar select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row select{width:auto}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer}
+.pill.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.ad{padding:22px;margin-bottom:28px;display:flex;gap:16px;align-items:center;background:linear-gradient(90deg,var(--acc2),var(--card))}
+.ad .ic{width:52px;height:52px;border-radius:14px;background:var(--card);display:grid;place-items:center;color:var(--acc);font-size:22px}
+.ad h3{margin:0;font-size:18px}.ad p{margin:0;color:var(--mut);font-size:12px}
+.eyebrow{color:var(--acc);font-size:12px}
+h2{font-size:clamp(24px,4vw,34px);margin:2px 0 6px;font-weight:800}
+.sub{color:var(--mut);font-size:13px;margin:0 0 16px}
+.sec{margin:36px 0}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.count{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:12px;background:var(--card)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mk{padding:22px;position:relative;overflow:hidden;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.mk h3{margin:0 0 4px;font-size:22px}.mk p{margin:0;color:var(--mut);font-size:12px}.mk a{color:var(--acc);font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{padding:12px;display:flex;flex-direction:column;gap:10px}
+.im{position:relative;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:64px}
+.heart{position:absolute;top:8px;inset-inline-end:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font-size:17px;line-height:1}
+.heart.on{color:var(--acc);background:var(--acc2)}
+.pc h4{margin:0;font-size:14px;line-height:1.5;min-height:42px}
+.pr{background:var(--bg);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr b{font-size:18px}.pr small{color:var(--mut);font-size:10px;text-align:end}
+.note{font-size:10px;color:var(--mut);margin:0}
+.more{text-align:center;margin:24px 0}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:1px dashed var(--line);border-radius:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:18px}
+.step h4{margin:0 0 4px;display:flex;gap:10px;align-items:center}.step i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--tealink);display:grid;place-items:center;font-size:14px}
+.step p,.inf p{margin:0;font-size:12px;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--acc)}details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--mut);font-size:14px}
+.inf{padding:20px}.inf h4{margin:0 0 8px}
+footer{background:var(--teal);margin-top:48px;padding:32px 0 24px;font-size:13px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}.fg a{display:block;color:var(--mut);text-decoration:none;margin:6px 0;cursor:pointer}
+.fg h5{margin:0 0 6px;font-size:12px}.cp{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:24px;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:22px}.promo{order:-1}}
+@media(max-width:640px){.g3,.steps,.fg{grid-template-columns:1fr}nav{display:none}.grid{gap:10px}.pr{flex-direction:column;align-items:flex-start}.pr small{text-align:start}}
+[hidden]{display:none!important}
+.adm main,.adm footer{display:none}#admin{display:none;padding-bottom:40px}.adm #admin{display:block}
+.fm{display:grid;gap:10px;padding:18px;grid-template-columns:repeat(2,1fr);margin-bottom:16px}.f{grid-column:1/-1}
+.fm input,.fm select,.fm textarea,#admin input[type=search],#admin input[type=email],#admin input[type=password]{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--ink);margin-bottom:8px}
+.fm input,.fm select,.fm textarea{margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:start}.ov{overflow-x:auto;padding:8px}
+.th{display:flex;gap:8px;flex-wrap:wrap}.th div{position:relative}.th img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.th b{position:absolute;top:-6px;inset-inline-start:-6px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:13px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kp>div{padding:14px;text-align:center}.kp b{font-size:26px;display:block}.kp span{font-size:12px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.two>div{padding:14px}.two h4{margin:0 0 8px}
+.bx{height:6px;background:var(--acc);border-radius:4px;margin-top:3px}.ln{font-size:13px;display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.im img{width:100%;height:100%;object-fit:cover;border-radius:16px;cursor:pointer}.im{cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);max-width:520px;width:92%;padding:18px}dialog::backdrop{background:#0008}
+dialog .im{cursor:default;margin-bottom:10px}dialog .th img{cursor:pointer}
+@media(max-width:640px){.fm,.kp,.two{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}}
+.top{background:#12385c;color:#fff;font-size:12px;text-align:center;padding:7px 12px}.top span{opacity:.6;margin:0 8px}
+.lat{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.lc{flex:0 0 160px;scroll-snap-align:start;padding:8px;cursor:pointer}.lc .im{font-size:40px}.lc h4{font-size:12px;margin:8px 0 2px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lc b{font-size:14px}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}.nv.l{left:8px}.nv.r{right:8px}
+.hs{flex:1;max-width:340px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}.hs+.favbtn{margin-inline-start:0}
+.pc,.lc{transition:box-shadow .2s,transform .2s}.pc:hover{box-shadow:0 8px 24px #0001;transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){.hs{display:none}.hs+.favbtn{margin-inline-start:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <div class="top">روابط مختارة بعناية من ثلاثة أسواق<span>•</span>الشراء والدفع يتمان عند البائع مباشرة</div>
@@ -63,6 +153,20 @@
 <div class="card inf"><h4>الإفصاح عن العمولة</h4><p>قد تتضمن بعض الروابط تسويقاً بالعمولة. قد نحصل على عمولة إذا أكملتِ عملية شراء مؤهلة عبرها، دون تكلفة إضافية عليك.</p></div>
 </div></section>
 </main>
+<section id="admin" class="wrap">
+<div class="card" id="login" style="max-width:380px;margin:40px auto;padding:24px"><h2>دخول الإدارة</h2><form id="lf"><input id="em" type="email" placeholder="البريد الإلكتروني" required><input id="pw" type="password" placeholder="كلمة المرور" required><button class="btn p" style="width:100%">دخول</button><p id="lerr" class="note"></p></form></div>
+<div id="dash" hidden>
+<div class="row" style="margin:16px 0"><button class="pill on" data-t="tp">المنتجات</button><button class="pill" data-t="ti">استيراد</button><button class="pill" data-t="ta">الإحصاءات</button><a class="pill" href="#" style="margin-inline-start:auto;text-decoration:none;color:inherit">المتجر</a><button class="pill" id="out">خروج</button></div>
+<div id="tp" class="tab"><form id="pf" class="card fm">
+<input id="pt" placeholder="عنوان المنتج" required class="f"><input id="pp" type="number" step="0.01" min="0" placeholder="السعر بالدولار" required><select id="pm"></select><select id="pc" class="f"></select>
+<input id="pu" type="url" placeholder="رابط الأفلييت الدقيق https://…" required class="f"><textarea id="pd" rows="3" placeholder="الوصف" class="f"></textarea>
+<label>الصورة الرئيسية<input id="pmain" type="file" accept="image/*"></label><label>حتى 6 صور/GIF إضافية<input id="pextra" type="file" accept="image/*" multiple></label>
+<div class="th f" id="pth"></div><div class="f row"><button class="btn p">حفظ المنتج</button><button type="button" class="btn" id="pclr">جديد</button><span id="pmsg" class="note"></span></div></form>
+<input id="as" type="search" placeholder="بحث في المنتجات…"><p class="note" id="acnt"></p><div class="card ov"><table><thead><tr><th>العنوان</th><th>السعر</th><th>السوق</th><th>الفئة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div id="ti" class="tab" hidden><div class="card fm"><p class="f sub">ملف .xlsx أو .xls أو .json. الأعمدة: pacifier for babies (أو title), price, market (ali/alb/opn), category (0-7 أو اسم الفئة), url, description, main_image, images (روابط مفصولة بفاصلة).</p>
+<input class="f" id="imf" type="file" accept=".xlsx,.xls,.json"><div class="f"><button type="button" class="btn" id="tpl">تنزيل قالب Excel</button></div><div class="f" id="rep"></div></div></div>
+<div id="ta" class="tab" hidden><p class="note" id="upd"></p><div class="kp" id="kp"></div><div class="two"><div class="card"><h4>مصادر الزيارات</h4><div id="s1"></div></div><div class="card"><h4>المناطق</h4><div id="s2"></div></div><div class="card"><h4>نقرات الأفلييت (حسب المنتج)</h4><div id="s3"></div></div></div></div>
+</div></section>
 <dialog id="md"><div id="mdb"></div><button class="btn" id="mdx" type="button" style="width:100%;margin-top:10px">إغلاق</button></dialog>
 
 
@@ -73,8 +177,10 @@
 </div><div class="cp"><span>© 2026 عمر ستور</span><span>الشراء والدفع والشحن عند البائع</span></div></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
+/* ===== املئي هذين السطرين من Supabase → Project Settings → API ===== */
+var CFG={URL:"YOUR_SUPABASE_URL",KEY:"YOUR_SUPABASE_ANON_KEY",RATE:1510,PER:12};
 var TC="pacifier for babies";
 var OK=CFG.URL.indexOf("YOUR_")<0,sb=OK?supabase.createClient(CFG.URL,CFG.KEY):null;
 var MARKETS=[{id:"ali",name:"علي إكسبريس",desc:"منتجات علي إكسبريس المضافة إلى المتجر"},{id:"alb",name:"علي بابا",desc:"منتجات علي بابا المضافة إلى المتجر"},{id:"opn",name:"السوق المفتوح",desc:"إعلانات السوق المفتوح المضافة إلى المتجر"}];
@@ -135,9 +241,58 @@ $("sort").onchange=function(e){S.sort=e.target.value;reset()};
 $("favBtn").onclick=function(){S.fav=!S.fav;reset();$("products").scrollIntoView()};
 MARKETS.forEach(function(k){var d=document.createElement("div");d.className="card mk";d.innerHTML="<div><h3></h3><p></p></div><a>← عرض منتجاتي من هذا السوق</a>";d.querySelector("h3").textContent=k.name;d.querySelector("p").textContent=k.desc;
  d.onclick=function(){S.m=k.id;S.fav=false;reset();$("products").scrollIntoView()};$("mkCards").appendChild(d);var a=document.createElement("a");a.textContent=k.name;a.onclick=d.onclick;$("fMk").appendChild(a)});
-if(location.hash==="#admin")location.replace("/admin/");
-load();loadLatest();deep();
-
+/* ---- لوحة الإدارة (#admin) ---- */
+var A=[],E={id:null,main:"",imgs:[]};
+$("pm").innerHTML=MARKETS.map(function(k){return'<option value="'+k.id+'">'+esc(k.name)+"</option>"}).join("");
+$("pc").innerHTML=CATS.map(function(c,i){return'<option value="'+i+'">'+esc(c)+"</option>"}).join("");
+function show(){var a=location.hash==="#admin";document.body.classList.toggle("adm",a);if(a)aInit()}
+async function aInit(){if(!OK){$("lerr").textContent="Supabase غير مهيأ";return}var s=(await sb.auth.getSession()).data.session;$("login").hidden=!!s;$("dash").hidden=!s;if(s){aList();stats()}}
+window.onhashchange=show;
+$("lf").onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value});$("lerr").textContent=r.error?"بيانات الدخول غير صحيحة":"";if(!r.error)aInit()};
+$("out").onclick=async function(){await sb.auth.signOut();aInit()};
+document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-t]").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".tab").forEach(function(t){t.hidden=t.id!==b.dataset.t});if(b.dataset.t==="ta")stats()}});
+function thumbs(){var t=$("pth");t.innerHTML="";[E.main].concat(E.imgs).forEach(function(u,i){if(!u)return;var d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("b");im.src=u;b.textContent="×";b.onclick=function(){if(i===0)E.main="";else E.imgs.splice(i-1,1);thumbs()};d.append(im,b);t.appendChild(d)})}
+function clearF(){E={id:null,main:"",imgs:[]};$("pf").reset();thumbs()}$("pclr").onclick=function(){clearF();$("pmsg").textContent=""};
+async function up(f){var p=crypto.randomUUID()+"."+(f.name.split(".").pop()||"bin").toLowerCase(),r=await sb.storage.from("product-images").upload(p,f,{contentType:f.type});if(r.error)throw r.error;return sb.storage.from("product-images").getPublicUrl(p).data.publicUrl}
+$("pf").onsubmit=async function(e){e.preventDefault();var m=$("pmsg");m.textContent="جارٍ الحفظ…";
+ try{var mf=$("pmain").files[0],xf=[].slice.call($("pextra").files);if(E.imgs.length+xf.length>6)throw new Error("الحد الأقصى 6 صور إضافية");
+  var row={[TC]:$("pt").value.trim(),price:parseFloat($("pp").value),market:$("pm").value,category:+$("pc").value,url:$("pu").value.trim(),description:$("pd").value.trim()};
+  if(!/^https?:\/\//i.test(row.url))throw new Error("رابط الأفلييت غير صالح");
+  if(mf)E.main=await up(mf);for(var i=0;i<xf.length;i++)E.imgs.push(await up(xf[i]));row.main_image=E.main||null;row.images=E.imgs;
+  var r=E.id?await sb.from("products").update(row).eq("id",E.id):await sb.from("products").insert(row);if(r.error)throw r.error;
+  clearF();m.textContent="تم الحفظ ✓";aList();load()}catch(x){m.textContent="خطأ: "+(x.message||x)}};
+async function aList(){var q=sb.from("products").select("*",{count:"exact"}).order("created_at",{ascending:false}).limit(100),s=$("as").value.trim();if(s)q=q.ilike(TC,"%"+s.replace(/[%,]/g," ")+"%");
+ var r=await q;A=r.data||[];$("acnt").textContent="عرض "+A.length+" من "+(r.count||0);var b=$("tb");b.innerHTML="";
+ A.forEach(function(p){var tr=document.createElement("tr");tr.innerHTML="<td></td><td>$"+esc(p.price)+"</td><td>"+esc(mkName(p.market))+"</td><td>"+esc(CATS[p.category])+'</td><td><button class="pill">تعديل</button> <button class="pill">حذف</button></td>';tr.children[0].textContent=p[TC];var bs=tr.querySelectorAll("button");
+  bs[0].onclick=function(){E={id:p.id,main:p.main_image||"",imgs:(p.images||[]).slice()};$("pt").value=p[TC];$("pp").value=p.price;$("pm").value=p.market;$("pc").value=p.category;$("pu").value=p.url;$("pd").value=p.description||"";thumbs();$("pmsg").textContent="وضع التعديل";$("pf").scrollIntoView()};
+  bs[1].onclick=async function(){if(confirm("حذف المنتج؟")){await sb.from("products").delete().eq("id",p.id);aList();load()}};b.appendChild(tr)})}
+var ts;$("as").oninput=function(){clearTimeout(ts);ts=setTimeout(aList,300)};
+/* ---- الاستيراد ---- */
+function norm(r){var g=function(k){return r[k]==null?"":String(r[k]).trim()},p=parseFloat(g("price")),mv=g("market"),c=g("category"),u=g("url"),
+ mk=MARKETS.filter(function(k){return k.id===mv.toLowerCase()||k.name===mv})[0],ci=/^\d+$/.test(c)?+c:CATS.indexOf(c);
+ if(!(g(TC)||g("title")))return"العنوان مفقود";if(!(p>=0))return"السعر غير صالح";if(!mk)return"السوق غير معروف";if(!(ci>=0&&ci<8))return"الفئة غير معروفة";if(!/^https?:\/\//i.test(u))return"رابط الأفلييت غير صالح";
+ return{[TC]:(g(TC)||g("title")),price:p,market:mk.id,category:ci,url:u,description:g("description"),main_image:g("main_image")||null,images:g("images").split(/[,\n|]/).map(function(s){return s.trim()}).filter(Boolean).slice(0,6)}}
+$("imf").onchange=async function(e){var f=e.target.files[0],rep=$("rep");if(!f)return;rep.textContent="جارٍ القراءة…";
+ try{var rows;if(/\.json$/i.test(f.name)){var j=JSON.parse(await f.text());rows=Array.isArray(j)?j:j.products||[]}else{var wb=XLSX.read(await f.arrayBuffer(),{type:"array"});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}
+  var ok=[],bad=[],done=0;rows.forEach(function(r,i){var n=norm(r);if(typeof n==="string")bad.push("الصف "+(i+1)+": "+n);else ok.push(n)});
+  for(var s=0;s<ok.length;s+=200){var b=ok.slice(s,s+200),r=await sb.from("products").insert(b);if(r.error)bad.push("الدفعة "+(s/200+1)+" ("+b.length+" منتج): "+r.error.message);else done+=b.length}
+  rep.innerHTML="<b>تم استيراد "+done+" · فشل "+bad.length+" (من "+rows.length+")</b><ul>"+bad.slice(0,200).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>";aList();load()}catch(x){rep.textContent="فشل الاستيراد: "+(x.message||x)}e.target.value=""};
+$("tpl").onclick=function(){var ws=XLSX.utils.json_to_sheet([{"pacifier for babies":"مثال منتج",price:9.99,market:"ali",category:0,url:"https://example.com/item",description:"وصف",main_image:"",images:""}]),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"products");XLSX.writeFile(wb,"products-template.xlsx")};
+/* ---- الإحصاءات (تحديث كل 10 ثوان) ---- */
+function uniq(a,k){var o={};a.forEach(function(e){var x=k(e);if(x){(o[x]=o[x]||{})[e.visitor_id]=1}});return Object.keys(o).map(function(x){return[x,Object.keys(o[x]).length]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8)}
+function bars(id,d){var el=$(id),mx=d.length?d[0][1]:1;el.innerHTML=d.length?"":'<p class="note">لا بيانات بعد</p>';d.forEach(function(x){var r=document.createElement("div"),l=document.createElement("div");l.className="ln";l.innerHTML="<span></span><b>"+x[1]+"</b>";l.firstChild.textContent=x[0];var b=document.createElement("div");b.className="bx";b.style.width=Math.max(4,x[1]/mx*100)+"%";r.append(l,b);el.appendChild(r)})}
+var cn;try{cn=new Intl.DisplayNames(["ar"],{type:"region"})}catch(e){}
+async function stats(){var r=await sb.from("events").select("type,visitor_id,source,country,city,product_id,created_at").gte("created_at",new Date(Date.now()-30*864e5).toISOString()).order("created_at",{ascending:false}).limit(10000);
+ if(r.error){$("kp").textContent=r.error.message;return}var all=r.data,v=all.filter(function(e){return e.type==="visit"}),c=all.filter(function(e){return e.type==="click"}),t0=new Date().setHours(0,0,0,0);
+ var u30=new Set(all.map(function(e){return e.visitor_id})).size,ut=new Set(all.filter(function(e){return new Date(e.created_at)>=t0}).map(function(e){return e.visitor_id})).size;
+ $("kp").innerHTML="";[[u30,"زوار فريدون (30 يوماً)"],[ut,"زوار اليوم"],[c.length,"نقرات الأفلييت"],[v.length?(c.length/v.length*100).toFixed(1)+"%":"0%","نقرات لكل زيارة"]].forEach(function(x){var d=document.createElement("div");d.className="card";d.innerHTML="<b>"+esc(x[0])+"</b><span>"+x[1]+"</span>";$("kp").appendChild(d)});
+ bars("s1",uniq(v,function(e){return e.source||"مباشر"}));
+ bars("s2",uniq(all,function(e){if(!e.country)return"غير معروف";var n=e.country;try{n=cn.of(e.country)}catch(x){}return n+(e.city?" · "+e.city:"")}));
+ var cc={};c.forEach(function(e){if(e.product_id)cc[e.product_id]=(cc[e.product_id]||0)+1});var ids=Object.keys(cc),tt={};
+ if(ids.length){var pr=await sb.from("products").select("id,\""+TC+"\"").in("id",ids.slice(0,200));(pr.data||[]).forEach(function(p){tt[p.id]=p[TC]})}
+ bars("s3",ids.map(function(i){return[tt[i]||"(محذوف)",cc[i]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8));$("upd").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar")}
+setInterval(function(){if(location.hash==="#admin"&&!$("dash").hidden&&!$("ta").hidden)stats()},10000);
+show();load();loadLatest();deep();
 </script>
 </body>
 </html>
